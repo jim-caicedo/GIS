@@ -1,0 +1,303 @@
+MAP
+    NAME "lugares_test_completo"
+    SIZE 600 500
+    STATUS ON
+    EXTENT -76.5300 3.4200 -76.4650 3.4450
+    SHAPEPATH "../../../resources/map/shape"
+    FONTSET "../../../resources/map/misc/fonts/fonts.txt"
+    SYMBOLSET "../../../resources/map/misc/symbols/symbols.sym"
+    IMAGECOLOR 255 255 255
+    UNITS METERS
+
+    WEB
+        IMAGEPATH "C:/ms4w/tmp/ms_tmp/"
+        IMAGEURL "/ms_tmp/"
+    END
+
+    LEGEND
+        STATUS ON
+        IMAGECOLOR 255 255 255
+        POSITION LL
+        KEYSIZE 20 20
+        KEYSPACING 5 5
+        LABEL
+            TYPE TRUETYPE
+            FONT "sans"
+            SIZE 8
+            COLOR 0 0 0
+        END
+        OUTLINECOLOR 51 51 51
+        TRANSPARENT ON
+    END
+
+    # Capa Comuna 13
+    LAYER
+        NAME "comuna13_osm"
+        TYPE POLYGON
+        STATUS ON
+        DATA "comuna13_osm"
+        CLASS
+            NAME "Comuna 13"
+            STYLE
+                COLOR 255 255 153
+                OUTLINECOLOR 0 0 0
+            END
+            LABEL
+                FONT "sans"
+                TYPE TRUETYPE
+                SIZE 9
+                COLOR 0 0 0
+            END
+        END
+    END
+
+    # Capa Calles
+    LAYER
+        NAME "calles_comuna13"
+        TYPE LINE
+        STATUS ON
+        DATA "calles_comuna13"
+        LABELITEM "nomenclatu"
+        CLASS
+            NAME "Calles"
+            STYLE
+                WIDTH 1.0
+                COLOR 150 75 0
+                OUTLINECOLOR 0 0 0
+            END
+            LABEL
+                FONT "sans"
+                TYPE TRUETYPE
+                ENCODING "UTF-8"
+                SIZE 9
+                POSITION CC
+                ANGLE auto
+                PARTIALS TRUE
+                COLOR 0 0 0
+            END
+        END
+    END
+
+    LAYER
+        NAME "comuna_13"
+        TYPE POLYGON
+        STATUS ON
+        DATA "comuna_13"
+        PROJECTION
+            "init=epsg:4326"
+        END
+        CLASS
+            NAME "Comuna_13"
+            STYLE
+                COLOR 216 224 231
+                OUTLINECOLOR 0 0 0
+            END
+        END
+    END
+
+    LAYER
+        NAME "manzanas_catrastrales"
+        TYPE POLYGON
+        STATUS ON
+        DATA "manzanas_catrastrales"
+        PROJECTION
+            "init=epsg:4326"
+        END
+        CLASS
+            NAME "Manzanas_catrastrales"
+            STYLE
+                COLOR 247 246 246
+                OUTLINECOLOR -1 -1 -1
+            END
+        END
+    END
+
+    LAYER
+        NAME "barrios"
+        TYPE POLYGON
+        STATUS ON
+        DATA "barrios"
+        PROJECTION
+            "init=epsg:4326"
+        END
+        LABELITEM "barrio"
+        CLASS
+            NAME "Barrios"
+            STYLE
+                COLOR -1 -1 -1      # Relleno neutro
+                OUTLINECOLOR 246 123 83     # Borde rojo
+                WIDTH 1
+            END
+            LABEL
+                FONT "sans"
+                TYPE TRUETYPE
+                ENCODING "UTF-8"
+                SIZE 8
+                COLOR 0 0 0
+                OUTLINECOLOR 255 255 255
+                POSITION CC
+                PARTIALS TRUE
+            END
+        END
+    END
+
+    LAYER
+        NAME "nomenclatura"
+        TYPE LINE
+        STATUS ON
+        DATA "nomenclatura"
+        PROJECTION
+            "init=epsg:4326"
+        END
+        LABELITEM "nvnmcvial"
+        CLASS
+            NAME "Nomenclatura"
+            STYLE
+                COLOR -1 -1 -1
+                OUTLINECOLOR -1 -1 -1
+            END
+            LABEL
+                FONT "sans"
+                TYPE TRUETYPE
+                ENCODING "UTF-8"
+                SIZE 8
+                COLOR 0 0 0
+                OUTLINECOLOR 255 255 255
+                POSITION CC
+                PARTIALS TRUE
+            END
+        END
+    END
+
+    LAYER
+        NAME "laguna"
+        TYPE POLYGON
+        STATUS ON
+        DATA "laguna"
+        PROJECTION
+            "init=epsg:4326"
+        END
+        CLASS
+            NAME "Laguna"
+            STYLE
+                COLOR 145 213 231
+                OUTLINECOLOR -1 -1 -1
+            END
+        END
+    END
+
+    LAYER
+        NAME "senalizacion_vertical"
+        TYPE POINT
+        STATUS ON
+        DATA "senalizacion_vertical"
+        PROJECTION
+            "init=epsg:4326"
+        END
+        CLASS
+            NAME "Senalizacion_vertical"
+            STYLE
+                SYMBOL "cuadrado_45"
+                SIZE 12
+                COLOR 247 194 10
+                OUTLINECOLOR 0 0 0
+            END
+            STYLE
+                SYMBOL "circle"
+                SIZE 4
+                COLOR 0 0 0
+            END
+        END
+    END
+
+    LAYER
+        NAME "reductores"
+        TYPE POINT
+        STATUS ON
+        DATA "reductores"
+        PROJECTION
+            "init=epsg:4326"
+        END
+        CLASS
+            NAME "Reductores"
+            STYLE
+                SYMBOL "triangulo"
+                SIZE 12
+                COLOR 247 194 10       # Amarillo (relleno)
+                OUTLINECOLOR 0 0 0    # Negro (borde)
+            END
+        END
+    END
+
+    LAYER
+        NAME "semaforos"
+        TYPE POINT
+        STATUS ON
+        DATA "semaforos"
+        PROJECTION
+          "init=epsg:4326"
+        END
+        CLASS
+          NAME "Semaforo"
+
+          # Cuerpo del semáforo
+          STYLE
+            SYMBOL "semaforo_base"
+            SIZE 20
+            COLOR 0 0 0
+          END
+
+          # Luz ROJA (arriba)
+          STYLE
+            SYMBOL "circle"
+            SIZE 4
+            COLOR 255 0 0
+            OFFSET 4 -6
+          END
+
+          # Luz AMARILLA (medio)
+          STYLE
+            SYMBOL "circle"
+            SIZE 4
+            COLOR 255 255 0
+            OFFSET 4 0
+          END
+
+          # Luz VERDE (abajo)
+          STYLE
+            SYMBOL "circle"
+            SIZE 4
+            COLOR 0 255 0
+            OFFSET 4 6
+          END
+        END
+    END
+
+
+    # Capa Lugares (desde PostGIS)
+    LAYER
+        NAME "accidentes"
+        TYPE POINT
+        STATUS ON
+        CONNECTIONTYPE POSTGIS
+        CONNECTION "host=localhost dbname=carritov3 user=postgres password=12345 port=5432"
+        DATA "geom FROM (SELECT reg_acc_id, reg_acc_descripcion, geom FROM registro_accidentes) AS subquery USING UNIQUE reg_acc_id USING SRID=4326"
+        LABELITEM "reg_acc_descripcion"
+        CLASS
+            NAME "Puntos Capturados"
+            STYLE
+              SYMBOL "admiracion"
+              SIZE 16
+              COLOR 255 0 0        # Rojo alerta
+              OUTLINECOLOR 0 0 0   # Borde negro
+            END
+            LABEL
+                FONT "sans"
+                TYPE TRUETYPE
+                SIZE 9
+                COLOR 0 0 0
+            END
+        END
+    END
+
+END

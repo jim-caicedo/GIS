@@ -1,0 +1,29 @@
+# Sistema / IDE
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Composer / PHP
+/vendor/
+/composer.lock
+
+# Archivos subidos
+/resources/uploads/
+/uploads/
+
+# Configs locales
+.env
+config/*.local.php
+
+# Archivos temporales
+*.log
+*.cache
+*.tmp
+
+# MS4W / Apache
+C:/ms4w/**
+
+# Node / build
+node_modules/
+dist/

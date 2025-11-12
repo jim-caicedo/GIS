@@ -1,0 +1,152 @@
+
+SYMBOLSET
+
+SYMBOL
+	NAME 'tent'
+		TYPE VECTOR
+		FILLED TRUE
+		Points
+		0 1
+		.5 0
+		1 1
+		.75 1
+		.5 .5
+		.25 1
+		0 1
+	END
+END 
+
+SYMBOL
+	NAME 'star'
+		TYPE VECTOR
+		FILLED TRUE
+		Points
+		0 .375
+		.35 .375
+		.5 0
+		.65 .375
+		1 .375
+		.75 .625
+		.875 1
+		.5 .75
+		.125 1
+		.25 .625
+	END
+END 
+
+
+
+SYMBOL
+	NAME 'plus'
+		TYPE VECTOR
+		Points
+		.5 0
+		.5 1
+		-99 -99
+		0 .5
+		1 .5
+	END
+END 
+
+SYMBOL
+	NAME 'cross'
+		TYPE VECTOR
+		Points
+		0 0
+		1 1
+		-99 -99
+		0 1
+		1 0
+	END
+END
+
+  
+SYMBOL
+	NAME 'pointflag'
+		TYPE TRUETYPE
+		FONT esri-130 
+		FILLED true
+		ANTIALIAS true
+	CHARACTER 'h'
+END
+
+SYMBOL
+	NAME 'rosavientos'
+	TYPE PIXMAP
+	IMAGE 'norte.gif'
+END
+
+SYMBOL
+  NAME "circle"
+  TYPE ELLIPSE
+  POINTS 1 1 END
+  FILLED TRUE
+END
+
+SYMBOL
+  NAME "triangulo"
+  TYPE VECTOR
+  FILLED TRUE
+  POINTS
+    0.0 1    # esquina izquierda de la base
+    1.0 1    # esquina derecha de la base
+    0.5 0.6  # vértice superior (más bajo => altura corta)
+    0.0 1    # cierre del triángulo
+  END
+END
+
+SYMBOL
+  NAME "cuadrado_45"
+  TYPE VECTOR
+  FILLED TRUE
+  POINTS
+    0.5 0.0   # vértice superior
+    1.0 0.5   # vértice derecho
+    0.5 1.0   # vértice inferior
+    0.0 0.5   # vértice izquierdo
+    0.5 0.0   # cierre
+  END
+END
+
+SYMBOL
+  NAME "semaforo_base"
+  TYPE VECTOR
+  FILLED TRUE
+  POINTS
+    0.4 0
+    0.6 0
+    0.6 1
+    0.4 1
+    0.4 0
+  END
+END
+
+SYMBOL
+  NAME "admiracion"
+  TYPE VECTOR
+  FILLED TRUE
+  POINTS
+    # Línea vertical (más corta: termina en 0.6 en vez de 0.7)
+    0.45 0
+    0.55 0
+    0.55 0.6
+    0.45 0.6
+    0.45 0
+
+    -99 -99  # separador
+
+    # Punto inferior
+    0.45 0.8
+    0.55 0.8
+    0.55 0.9
+    0.45 0.9
+    0.45 0.8
+  END
+END
+
+
+
+END
+
+
+
